@@ -47,6 +47,32 @@ public class FacturaService {
     }
 
     @Transactional
+    public FacturaResponse actualizarFactura(Long id, FacturaCreateRequest request)
+    {
+        Factura factura = facturaRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("No existe la factura con id " + id));
+
+        factura.setNit(request.getNit());
+        factura.setNombre(request.getNombre());
+        factura.setFecha(request.getFecha());
+        factura.setCorrelativo(request.getCorrelativo());
+        factura.getDetalles().clear();
+
+        if (request.getDetalles() != null) {
+            for (FacturaDetalleCreateRequest detReq : request.getDetalles()) {
+                FacturaDetalle det = new FacturaDetalle();
+                det.setFactura(factura);
+                det.setProducto(detReq.getProducto());
+                det.setCantidad(detReq.getCantidad());
+                det.setLineaTotal(detReq.getLineaTotal());
+                factura.getDetalles().add(det);
+            }
+        }
+        Factura guardada = facturaRepository.save(factura);
+        return toResponse(guardada);
+    }
+
+    @Transactional
     public void eliminarDetalle(Long detalleId){
         facturaDetalleRepository.deleteById(detalleId);
     }

@@ -24,6 +24,13 @@ public class FacturaController {
         return this.facturaService.crearFactura(facturaCreateRequest);
     }
 
+    // actualizar la factura
+    @PostMapping("/{id}")
+    public FacturaResponse updateFactura(@PathVariable Long id,
+                                         @RequestBody FacturaCreateRequest facturaUpdateRequest) {
+        return facturaService.actualizarFactura(id, facturaUpdateRequest);
+    }
+
     // ELIMINAR FACTURA
     @DeleteMapping("/{id}")
     public void deleteFactura(@PathVariable Long id){
